@@ -30,7 +30,7 @@ export const SPELLS = [
   { key: 'colossus', name: 'Colossus', colour: '#ffd27a', pour: false, sides: 10, sandbox: true },
 ].filter((s) => s.key !== 'colossus' || COLOSSUS).concat(VOID_SPELLS);
 /** The keys that take up a spell, in the spells' order. */
-export const SPELL_KEYS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'KeyZ', 'KeyX', 'KeyC', 'KeyB', 'KeyN', 'KeyG'];
+export const SPELL_KEYS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'KeyZ', 'KeyX', 'KeyC', 'KeyB', 'KeyN', 'KeyG', 'KeyY', 'KeyJ', 'KeyK', 'KeyL', 'KeyU', 'KeyT', 'KeyI', 'KeyQ', 'KeyE'];
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 export function createSpells({ world, air, fx, fire, staff, beam, ruin, blast, hole, twister, time, cleave, giant, vd, camera, walker, dom, onSelect }) {

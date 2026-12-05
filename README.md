@@ -21,7 +21,13 @@ Added (`src/void.js`, and small hooks in `page.js`, `spells.js`, `hud.js`, `main
 | C | Vermelho Amplificado | thrown out, and comes back |
 | B | Roxo | three sizes by how long it is held; erases what it passes through |
 | N | Quebra-Céu | a sheet of glass drawn out by walking; let go, it cracks the air and bursts |
-| G | Feixe | circles of light that multiply while held, and a beam from each |
+| G | Feixe | circles of light painted in the air by sweeping the aim, and a beam from each |
+| Y | Salva de Feixes | circles that multiply of themselves while held, and a beam from each |
+| J | Canhão | a broad beam held open for a second, that bores through what it crosses |
+| K | Tiro Espiritual | one shot, the greater the longer it is gathered; gathered to the end, it goes through buildings |
+| L | Rajada Espiritual | a scatter of small shots |
+| U | Forma Demoníaca | a state in which those three are red and stronger |
+| 0 then X | Roxo: Fusão | the red thrown into a blue left hanging: one great purple burst that erases what is in it |
 
 How all of it works, the original nine spells included, is written up in Portuguese in
 [docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md). Licence notes: [LICENCE-NOTES.md](LICENCE-NOTES.md).

@@ -61,10 +61,22 @@ Object.assign(EMBLEMS, {
   purple: [{ d: DISC(-3.4, 5.6) }, { d: DISC(3.4, 5.6) }, { d: 'M0 -4.4 Q2.9 0 0 4.4 Q-2.9 0 0 -4.4 Z', fill: true }],
   // a pane of air, broken from one point
   // a circle of light, and the beam that goes from it
+  // a broad beam; one shot and its tail; a scatter of small shots; a flame
+  cannon: [{ d: 'M-10 -3.4 L10 -4.6 L10 4.6 L-10 3.4 Z', fill: true }, { d: 'M-10 -6 L10 -7.4 M-10 6 L10 7.4', thin: true }],
+  gun: [{ d: 'M4 -4.2 A4.2 4.2 0 1 1 4 4.2 A4.2 4.2 0 1 1 4 -4.2 Z', fill: true }, { d: 'M-10 0 L-2 0 M-9 -3.4 L-1.5 -1.8 M-9 3.4 L-1.5 1.8', thin: true }],
+  shotgun: [{ d: 'M7 -7.7 A1.7 1.7 0 1 1 7 -4.3 A1.7 1.7 0 1 1 7 -7.7 Z M9 -1.7 A1.7 1.7 0 1 1 9 1.7 A1.7 1.7 0 1 1 9 -1.7 Z M7 4.3 A1.7 1.7 0 1 1 7 7.7 A1.7 1.7 0 1 1 7 4.3 Z M1.5 -4.7 A1.7 1.7 0 1 1 1.5 -1.3 A1.7 1.7 0 1 1 1.5 -4.7 Z M1.5 1.3 A1.7 1.7 0 1 1 1.5 4.7 A1.7 1.7 0 1 1 1.5 1.3 Z M-5 -1.7 A1.7 1.7 0 1 1 -5 1.7 A1.7 1.7 0 1 1 -5 -1.7 Z', fill: true }],
+  // a stroke of lightning; a circle, cut across
+  infinite: [{ d: 'M0 -8.5 A8.5 8.5 0 1 1 0 8.5 A8.5 8.5 0 1 1 0 -8.5 Z' }, { d: 'M0 -3.4 A3.4 3.4 0 1 1 0 3.4 A3.4 3.4 0 1 1 0 -3.4 Z', fill: true }, { d: 'M-11 0 L11 0', thin: true }],
+  gamble: [{ d: 'M-9.5 -5.5 H-3.7 V5.5 H-9.5 Z M-2.9 -5.5 H2.9 V5.5 H-2.9 Z M3.7 -5.5 H9.5 V5.5 H3.7 Z' }, { d: 'M-7.8 -2 H-5.4 L-7 2.4 M-1.2 -2 H1.2 L-0.4 2.4 M5.4 -2 H7.8 L6.2 2.4', thin: true }],
+  zeus: [{ d: 'M3 -10 L-5 1 L-0.5 1 L-3 10 L5 -2 L0.5 -2 Z', fill: true }],
+  shrine: [{ d: 'M0 -8.5 A8.5 8.5 0 1 1 0 8.5 A8.5 8.5 0 1 1 0 -8.5 Z' }, { d: 'M-10 6 L10 -6 M-10 -3 L7 9 M-4 -10 L5 10', thin: true }],
+  demon: [{ d: 'M0 -10 C6 -4 7 2 3.4 8 C2.6 4 1 2.4 0 1 C-1 2.4 -2.6 4 -3.4 8 C-7 2 -6 -4 0 -10 Z', fill: true }],
+  // many circles, and their beams to one point
+  rayCloud: [{ d: 'M-6 -2.4 A2.4 2.4 0 1 1 -6 2.4 A2.4 2.4 0 1 1 -6 -2.4 Z' }, { d: 'M-3 -8 A2 2 0 1 1 -3 -4 A2 2 0 1 1 -3 -8 Z' }, { d: 'M-3 4 A2 2 0 1 1 -3 8 A2 2 0 1 1 -3 4 Z' }, { d: 'M-4 0 L10 0 M-1 -5.2 L10 0 M-1 5.2 L10 0', thin: true }],
   ray: [{ d: DISC(-5.4, 3.6) }, { d: 'M-1.8 0 L10.4 0', thin: true }, { d: 'M-1.4 -1.1 L10 -0.25 L10 0.25 L-1.4 1.1 Z', fill: true }],
   skybreak: [{ d: 'M0 0L-9 -6M0 0L8 -8M0 0L10 3M0 0L-3 10M0 0L-10 4M-5 -3.3L-2 -8M5 -5L9 -2M-1.5 5L3 8M6 1.8L6.5 6' }],
 });
-const KEYS = '1234567890ZXCBNG';
+const KEYS = '1234567890ZXCBNGYJKLUTIQE';
 
 const el = (tag, at, to) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); to?.appendChild(e); return e; };
 

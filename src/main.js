@@ -167,11 +167,35 @@ const blast = createBlast({ air, world, fx, fire, ruin, scene });
 const hole = createHole({ air, world, fx, fire, ruin, scene });
 // (pull, push and broken space: six spells of this sandbox's own)
 const vd = createVoid({ air, world, fx, ruin, scene, hole });
+post.glass(vd.glass);
 const twister = createTwister({ air, world, fx, fire, ruin, scene });
 const time = createTime({ air, world, fx, fire, ruin, blast, hole, twister, scene });
 fitting.push(() => time.resize(innerHeight * renderer.getPixelRatio()));
 // (the Cleave draws its stroke in the scene and runs its own instant; its sounds go to the sound, which is made further down)
 const cutTip = document.getElementById('cut-tip');
+// The pointer of the circles of light: where the brush is over the stopped view (void.js).
+const rayCursor = document.createElement('div');
+rayCursor.style.cssText = 'position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(40,10,90,.45),0 0 10px 3px rgba(255,255,255,.75);pointer-events:none;z-index:30;display:none;transition:width .08s,height .08s,margin .08s';
+document.body.appendChild(rayCursor);
+// (the gamble's wheels, and what it says of them: void.js `gamble`)
+const gambleUi = document.createElement('div');
+gambleUi.style.cssText = 'position:fixed;left:50%;top:150px;transform:translateX(-50%);z-index:30;display:none;pointer-events:none;text-align:center;font-family:Georgia,serif';
+gambleUi.innerHTML = '<div style="display:flex;gap:10px;justify-content:center">' + '<div style="width:66px;height:86px;line-height:86px;border-radius:10px;border:4px solid #12b56f;background:linear-gradient(#fff,#d8ffe9);box-shadow:0 0 18px rgba(30,230,130,.7);font-size:60px;font-weight:700;color:#ff2e7e"></div>'.repeat(3) + '</div><div style="margin-top:8px;font-size:24px;letter-spacing:.3em;font-weight:700;color:#fff;text-shadow:0 0 12px #18e07a,0 2px 0 #06402a"></div>';
+gambleUi.insertAdjacentHTML('beforeend', '<div style="display:none;margin-top:4px;font-size:13px;letter-spacing:.18em;color:#d8ffe9;text-shadow:0 1px 0 #06402a">ENERGIA INFINITA \u00b7 PODER \u00d71,6 \u00b7 ALCANCE \u00d71,4 \u00b7 CARGA \u00d72 \u00b7 VELOCIDADE \u00d71,3</div>');
+document.body.appendChild(gambleUi);
+const GAMBLE_SAYS = { spin: '', reach: 'REACH!', jackpot: 'JACKPOT!', miss: '\u2014' };
+function showGamble(g) {
+  if (!g) { if (gambleUi.style.display !== 'none') gambleUi.style.display = 'none'; return; }
+  gambleUi.style.display = 'block';
+  const [row, says] = gambleUi.children, fever = g.state === 'fever';
+  row.style.display = fever ? 'none' : 'flex';
+  for (let i = 0; i < 3; i++) { const t = String(g.d[i]); if (row.children[i].textContent !== t) row.children[i].textContent = t; }
+  const gold = g.state === 'jackpot' || fever;
+  says.style.color = gold ? '#ffe45a' : g.state === 'reach' ? '#ff7ab8' : '#fff';
+  const text = fever || (g.state === 'jackpot' && g.left > 0) ? 'JACKPOT  ' + Math.floor(g.left / 60) + ':' + String(Math.floor(g.left % 60)).padStart(2, '0') : g.state === 'spin' ? g.game : g.state === 'reach' ? 'REACH!  ' + g.game : GAMBLE_SAYS[g.state] ?? '';
+  const sub = gambleUi.children[2]; sub.style.display = gold ? 'block' : 'none';
+  if (says.textContent !== text) says.textContent = text;
+}
 const giant = staff && !duelling && COLOSSUS ? createGiant({ air, world, ruin, fx, scene, wizards, heard: (what, o) => sound?.cue(what, o) }) : null;
 const cleave = staff && !duelling ? createCleave({ air, world, ruin, fx, scene, camera, heard: (what, o) => sound?.cue(what, o) }) : null;
 const spells = staff && !duelling ? createSpells({ world, air, fx, fire, staff, beam, ruin, blast, hole, twister, time, cleave, giant, vd, camera, walker, dom: renderer.domElement, onSelect: (i) => spellsBar.select(i) }) : null;
@@ -280,12 +304,15 @@ function tick(dt) {
   // (and while its brush is out he stands where he is; the right button, or a pad's left trigger, puts it away)
   if (cleave?.locked && inp.strafe) cleave.cancel();
   if (cleave?.steer(inp.look.x, inp.look.y)) { inp.look.x = 0; inp.look.y = 0; inp.move.x = 0; inp.move.y = 0; inp.jump = inp.jumpHeld = false; inp.sprint = false; inp.dash = false; inp.spell = 0; }
+  // (and while circles of light are painted, the same: void.js)
+  if (vd.painting && inp.strafe) vd.cancel();
+  if (vd.steer(inp.look.x, inp.look.y)) { inp.look.x = 0; inp.look.y = 0; inp.move.x = 0; inp.move.y = 0; inp.jump = inp.jumpHeld = false; inp.sprint = false; inp.dash = false; }
   if (cutTip) cutTip.hidden = cleave?.phase !== 'aim';
   // (while the giant stands they stand where they are, and turn: he turns with them)
   if (giant?.locked) { inp.move.x = 0; inp.move.y = 0; inp.jump = inp.jumpHeld = false; inp.sprint = false; inp.dash = false; inp.spell = 0; }
   // (the Cleave's stopped and slowed time is his as well: he walks, jumps and falls as slowly as the world goes, and
   // only his look is his own. Otherwise he ran about at full speed among things hanging in the air.)
-  walker.update(dt * (cleave?.pace ?? 1), inp);
+  walker.update(dt * (cleave?.pace ?? 1) * vd.haste, inp);
   if (spells && !duel) gustOn(dt * (cleave?.pace ?? 1), inp);
   // (the title's eye: behind your own wizard and to his left, a little above his shoulder, swaying slowly. It looks
   // along the way he faces and a little to the left of it, so that he stands large in the right of the view with
@@ -355,6 +382,13 @@ function tick(dt) {
   if (vd.ring.on && time.shockP <= 0 && hole.shockP <= 0 && blast.shockP <= 0) post.shock(camera, vd.ring.p, vd.ring.r, vd.ring.k * 0.5);
   else if (time.shockP > 0) post.shock(camera, time.centre, time.shockR, time.shockP);
   else if (hole.shockP > 0) post.shock(camera, hole.centre, hole.shockR, hole.shockP); else post.shock(camera, blastAt.copy(blast.centre).setY(blast.centre.y + 3), blast.shockR, blast.shockP);
+  post.zol = blast.ink === 0 ? vd.zol : 0; post.shrine(camera, vd.domainFx); showGamble(vd.gamble);
+  if (blast.ink === 0 && (vd.ink !== 0 || vd.zol)) post.inkAt(camera, vd.inkAt);
+  if (vd.painting) {
+    const q = blastAt.copy(vd.brushP).project(camera), box = renderer.domElement.getBoundingClientRect(), big = vd.drawing ? 14 : 18;
+    rayCursor.style.display = 'block'; rayCursor.style.width = rayCursor.style.height = big + 'px'; rayCursor.style.margin = -big / 2 + 'px 0 0 ' + -big / 2 + 'px';
+    rayCursor.style.transform = 'translate(' + (box.left + (q.x * 0.5 + 0.5) * box.width).toFixed(1) + 'px,' + (box.top + (0.5 - q.y * 0.5) * box.height).toFixed(1) + 'px)';
+  } else if (rayCursor.style.display !== 'none') rayCursor.style.display = 'none';
   post.hole(camera, hole.centre, hole.radius, hole.power, hole.blur, hole.reach * 1.05);
   for (let i = 0; i < 3; i++) post.warp(camera, i, vd.warps[i].p, vd.warps[i].r, vd.warps[i].k);
   post.crack(camera, vd.crack.p, vd.crack.r, vd.crack.k, vd.crack.seed);

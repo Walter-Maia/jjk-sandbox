@@ -14,11 +14,11 @@ export function createPage(renderer) {
   scene.depthTexture = new THREE.DepthTexture(size.x, size.y, THREE.UnsignedIntType);
   const print = new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false,
-    uniforms: { tDrawn: { value: scene.texture }, tDepth: { value: scene.depthTexture }, uSize: { value: size.clone() }, uSunUv: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Color('#fff0d2') }, uHeat: { value: 0 }, uCutLine: { value: new THREE.Vector4() }, uCutFx: { value: new THREE.Vector4() }, uCutRing: { value: new THREE.Vector2() }, uCutDraw: { value: new THREE.Vector4() }, uCutWorld: { value: new THREE.Vector4() }, uCutWorldN: { value: new THREE.Vector4(0, 1, 0, 0) }, uCutInvVP: { value: new THREE.Matrix4() }, uCutCam: { value: new THREE.Vector3() }, uCutMid: { value: new THREE.Vector3(0, 0, 1) }, uCutDome: { value: new THREE.Vector2(0.5, 0.5) }, uCutStep: { value: new THREE.Vector4() }, tRunes: { value: null }, uDoom: { value: 0 }, uDoomWarm: { value: 0 }, uRewind: { value: 0 }, uWave: { value: 9 }, uInk: { value: 0 }, uWhite: { value: 0 }, uBlaze: { value: 0 }, uShock: { value: new THREE.Vector4(0.5, 0.5, 0, 0) }, uHole: { value: new THREE.Vector4(0.5, 0.5, 0, 0) }, uHoleB: { value: new THREE.Vector4(0, 0, 0, 0) }, uHoleC: { value: new THREE.Vector4(0.1, 1000, 1, 1) }, uDoomCol: { value: new THREE.Vector3(0.5, 0.06, 0.05) }, uDoomKeep: { value: 0.05 }, uWarp: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uCrack: { value: new THREE.Vector4() }, uCrackSeed: { value: 1 }, uSheet: { value: new THREE.Vector4() }, uSheetK: { value: new THREE.Vector2() } },
+    uniforms: { tDrawn: { value: scene.texture }, tDepth: { value: scene.depthTexture }, uSize: { value: size.clone() }, uSunUv: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Color('#fff0d2') }, uHeat: { value: 0 }, uCutLine: { value: new THREE.Vector4() }, uCutFx: { value: new THREE.Vector4() }, uCutRing: { value: new THREE.Vector2() }, uCutDraw: { value: new THREE.Vector4() }, uCutWorld: { value: new THREE.Vector4() }, uCutWorldN: { value: new THREE.Vector4(0, 1, 0, 0) }, uCutInvVP: { value: new THREE.Matrix4() }, uCutCam: { value: new THREE.Vector3() }, uCutMid: { value: new THREE.Vector3(0, 0, 1) }, uCutDome: { value: new THREE.Vector2(0.5, 0.5) }, uCutStep: { value: new THREE.Vector4() }, tRunes: { value: null }, uDoom: { value: 0 }, uDoomWarm: { value: 0 }, uRewind: { value: 0 }, uWave: { value: 9 }, uInk: { value: 0 }, uZol: { value: 0 }, uShr: { value: new THREE.Vector4() }, uShrInv: { value: new THREE.Matrix4() }, uShrCam: { value: new THREE.Vector3() }, uShrT: { value: 0 }, uShrEnd: { value: 0 }, uShrHit: { value: new THREE.Vector2() }, uDom: { value: new THREE.Vector4() }, uDomDir: { value: new THREE.Vector2(0, 1) }, uDomN: { value: new THREE.Vector3(1, 0, 0) }, uVoidT: { value: -1 }, uDomV: { value: 0 }, uWhite: { value: 0 }, uBlaze: { value: 0 }, uShock: { value: new THREE.Vector4(0.5, 0.5, 0, 0) }, uHole: { value: new THREE.Vector4(0.5, 0.5, 0, 0) }, uHoleB: { value: new THREE.Vector4(0, 0, 0, 0) }, uHoleC: { value: new THREE.Vector4(0.1, 1000, 1, 1) }, uDoomCol: { value: new THREE.Vector3(0.5, 0.06, 0.05) }, uDoomKeep: { value: 0.05 }, uWarp: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uCrack: { value: new THREE.Vector4() }, uCrackSeed: { value: 1 }, uSheet: { value: new THREE.Vector4() }, uSheetK: { value: new THREE.Vector2() } },
     vertexShader: QUAD,
     fragmentShader: /* glsl */ `
       precision highp float;
-      uniform sampler2D tDrawn; uniform sampler2D tDepth; uniform vec2 uSize; uniform vec3 uSunUv; uniform vec3 uSunCol; uniform float uHeat; uniform vec4 uCutLine; uniform vec4 uCutFx; uniform vec2 uCutRing; uniform vec4 uCutDraw; uniform vec4 uCutWorld; uniform vec4 uCutWorldN; uniform mat4 uCutInvVP; uniform vec3 uCutCam; uniform vec3 uCutMid; uniform vec2 uCutDome; uniform vec4 uCutStep; uniform sampler2D tRunes; uniform float uDoom; uniform float uDoomWarm; uniform float uRewind; uniform float uWave; uniform float uInk; uniform float uWhite; uniform float uBlaze; uniform vec4 uShock; uniform vec4 uHole; uniform vec4 uHoleB; uniform vec4 uHoleC; uniform vec3 uDoomCol; uniform float uDoomKeep; uniform vec4 uWarp[3]; uniform vec4 uCrack; uniform float uCrackSeed; uniform vec4 uSheet; uniform vec2 uSheetK;
+      uniform sampler2D tDrawn; uniform sampler2D tDepth; uniform vec2 uSize; uniform vec3 uSunUv; uniform vec3 uSunCol; uniform float uHeat; uniform vec4 uCutLine; uniform vec4 uCutFx; uniform vec2 uCutRing; uniform vec4 uCutDraw; uniform vec4 uCutWorld; uniform vec4 uCutWorldN; uniform mat4 uCutInvVP; uniform vec3 uCutCam; uniform vec3 uCutMid; uniform vec2 uCutDome; uniform vec4 uCutStep; uniform sampler2D tRunes; uniform float uDoom; uniform float uDoomWarm; uniform float uRewind; uniform float uWave; uniform float uInk; uniform float uZol; uniform vec4 uShr; uniform mat4 uShrInv; uniform vec3 uShrCam; uniform float uShrT; uniform float uShrEnd; uniform vec2 uShrHit; uniform vec4 uDom; uniform vec2 uDomDir; uniform vec3 uDomN; uniform float uVoidT; uniform float uDomV; uniform float uWhite; uniform float uBlaze; uniform vec4 uShock; uniform vec4 uHole; uniform vec4 uHoleB; uniform vec4 uHoleC; uniform vec3 uDoomCol; uniform float uDoomKeep; uniform vec4 uWarp[3]; uniform vec4 uCrack; uniform float uCrackSeed; uniform vec4 uSheet; uniform vec2 uSheetK;
       in vec2 vUv;
       layout(location = 0) out vec4 outC;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -34,6 +34,133 @@ export function createPage(renderer) {
         I += sgLine(abs(r - 0.742), 0.006, px);
         I += sgLine(abs(r - 0.705), 0.005, px) * step(0.36, fract((a - turn * 0.6) / 6.2832 * 30.0));
         return I;
+      }
+      float shn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }
+      // Lines of light, red and blue and violet and pale, going by out of a far point (ang: round it. rad: how
+      // far from it): each a fine dash that runs along its own ray. (Two sets: few, and many and finer.)
+      vec3 voidRays(float ang, float rad, float t) {
+        vec3 col = vec3(0.0);
+        for (int k = 0; k < 2; k++) {
+          float n = k == 0 ? 80.0 : 210.0, u = ang / 6.2832 * n, id = floor(u), h = hash(vec2(id, 3.0 + float(k))), h2 = hash(vec2(id, 9.0 + float(k))), hc = hash(vec2(id, 15.0 + float(k)));
+          float wid = 1.0 - smoothstep(0.006 + 0.03 * h2, 0.02 + 0.06 * h2, abs(fract(u) - 0.5));
+          float seg = fract(log(rad + 0.03) * 0.7 - t * (0.8 + 2.2 * h) + h2 * 9.0), dash = smoothstep(0.0, 0.08, seg) * (1.0 - smoothstep(0.3 + 0.4 * h2, 0.9, seg));
+          vec3 lc = hc < 0.34 ? vec3(1.0, 0.08, 0.28) : hc < 0.6 ? vec3(0.22, 0.2, 1.0) : hc < 0.86 ? vec3(0.7, 0.25, 1.0) : vec3(1.0, 0.75, 0.95);
+          col += lc * wid * dash * step(0.5, h) * (k == 0 ? 1.6 : 1.0);
+        }
+        return col;
+      }
+      // The void without end: black, with stars and far cloud in it, and over where its maker looked a great
+      // eye: a ring of white light round a black middle, a blade of light across it, and light falling in.
+      vec3 voidSky(vec3 d) {
+        vec3 D = normalize(vec3(uDomDir.x * 0.95, 0.3, uDomDir.y * 0.95)), side = normalize(cross(D, vec3(0.0, 1.0, 0.0))), upv = cross(side, D);
+        float a = acos(clamp(dot(d, D), -1.0, 1.0)), x = dot(d, side), y = dot(d, upv), th = atan(y, x);
+        vec2 sp = d.xz / (abs(d.y) + 0.3);
+        float neb = shn(sp * 1.5 + uShrT * 0.01) * 0.6 + shn(sp * 4.0 + 9.0) * 0.4;
+        vec3 col = vec3(0.004, 0.006, 0.02) + vec3(0.07, 0.1, 0.36) * smoothstep(0.5, 0.85, neb) + vec3(0.22, 0.05, 0.4) * smoothstep(0.6, 0.9, shn(sp * 2.2 + 31.0)) * 0.5;
+        vec2 g = floor(sp * 60.0), f = fract(sp * 60.0) - 0.5;
+        col += vec3(0.8, 0.9, 1.0) * step(0.985, hash(g)) * (0.5 + 0.5 * sin(uShrT * 3.0 + hash(g + 5.0) * 40.0)) * (1.0 - smoothstep(0.1, 0.35, length(f))) * 1.5;
+        // (the lines: all over its sky as it comes, thick as rain; fewer after)
+        col += voidRays(th, a, uShrT) * smoothstep(0.2, 0.34, a) * (uVoidT < 0.0 ? 0.4 : mix(1.3, 0.4, smoothstep(2.0, 4.0, uVoidT)));
+        float ring = exp(-pow((a - 0.2) / 0.012, 2.0)) * 2.4 + exp(-pow((a - 0.2) / 0.07, 2.0)) * 0.7 + exp(-pow((a - 0.36) / 0.006, 2.0)) * 0.45;
+        float blade = exp(-pow(y / 0.012, 2.0)) * exp(-pow(x / 0.5, 2.0)) * 1.5 * step(0.0, dot(d, D));
+        col = col * smoothstep(0.15, 0.2, a) + vec3(0.75, 0.88, 1.0) * (ring + blade);
+        // (white ink, left about the place: great blots, ragged, with drops by them)
+        float ik = shn(sp * 0.5 + 3.0) * 0.6 + shn(sp * 1.7 + 11.0) * 0.28 + shn(sp * 6.0 + 23.0) * 0.12;
+        vec2 dg = sp * 5.0, di = floor(dg), df = fract(dg) - 0.5;
+        float drop = step(0.86, hash(di + 11.0)) * step(length(df), 0.12 + 0.22 * hash(di + 17.0)) * smoothstep(0.46, 0.56, ik);
+        return mix(col, vec3(0.9, 0.94, 1.0), max(smoothstep(0.53, 0.545, ik), drop) * smoothstep(0.24, 0.45, a));
+      }
+      // The gamble: a hall of the machines. A pale bright air set with lamps that wink, pink and green (gold: when
+      // it pays); round the edge of the world the doors of a train, in a row.
+      vec3 gambleSky(vec3 d, float gold) {
+        float th = atan(d.x, d.z), el = d.y, v = uDomV;
+        // (which game it is: the gates, the seats, the stalls, the last train)
+        vec3 A = v < 0.5 ? vec3(0.1, 0.85, 0.45) : v < 1.5 ? vec3(0.25, 0.45, 1.0) : v < 2.5 ? vec3(1.0, 0.8, 0.2) : vec3(1.0, 0.4, 0.15);
+        vec3 B2 = v < 0.5 ? vec3(1.0, 0.25, 0.6) : v < 1.5 ? vec3(1.0, 0.4, 0.75) : v < 2.5 ? vec3(0.2, 0.8, 0.95) : vec3(0.6, 0.3, 1.0);
+        vec3 top = v < 2.5 ? mix(vec3(0.86, 0.95, 0.9), mix(vec3(0.45, 0.88, 0.7), A, 0.4), smoothstep(0.1, 0.9, el)) : mix(vec3(0.06, 0.05, 0.18), vec3(0.01, 0.01, 0.05), smoothstep(0.0, 0.8, el));
+        vec3 col = top;
+        vec2 lp = vec2(th * 14.0, el * 22.0 - uShrT * 0.6), li = floor(lp), lf = fract(lp) - 0.5;
+        float on = step(0.5, fract(hash(li) * 7.0 + uShrT * (1.5 + 4.0 * gold))), lampLo = v < 0.5 ? 0.24 : v < 1.5 ? 0.5 : v < 2.5 ? 0.72 : 0.3;
+        vec3 lc = mix(hash(li + 3.0) < 0.5 ? B2 : A, vec3(1.0, 0.8, 0.15), gold);
+        col = mix(col, lc, (1.0 - smoothstep(0.18, 0.28, length(lf))) * (0.3 + 0.7 * on) * smoothstep(lampLo, lampLo + 0.16, el));
+        if (v < 0.5) {
+          // the ticket gates: a row of doors round the edge of the world
+          float pf = fract(th * 10.0 / 3.1416), band = 1.0 - smoothstep(0.2, 0.21, abs(el - 0.02));
+          float frame = clamp(step(pf, 0.06) + step(0.94, pf) + step(abs(pf - 0.5), 0.015), 0.0, 1.0);
+          float win = (step(0.14, pf) * step(pf, 0.42) + step(0.58, pf) * step(pf, 0.86)) * step(0.03, el) * step(el, 0.16);
+          col = mix(col, mix(mix(vec3(0.08, 0.58, 0.46), vec3(0.02, 0.2, 0.18), frame), vec3(0.7, 0.92, 1.0), win), band);
+          col = mix(col, mix(B2, vec3(1.0, 0.8, 0.15), gold), 1.0 - smoothstep(0.012, 0.016, abs(el - 0.25)));
+        } else if (v < 1.5) {
+          // inside the carriage: windows with the land going by, seats below them, hand-rings above
+          float pf = fract(th * 6.0 / 3.1416), band = 1.0 - smoothstep(0.27, 0.28, abs(el - 0.05));
+          float win = step(0.07, pf) * step(pf, 0.93) * step(0.03, el) * step(el, 0.24);
+          vec3 land = mix(vec3(0.5, 0.78, 1.0), vec3(1.0), step(0.62, shn(vec2(th * 9.0 + uShrT * 7.0, el * 26.0))));
+          vec3 wall = mix(vec3(0.84, 0.86, 0.92), vec3(0.26, 0.32, 0.7), step(el, -0.04));
+          col = mix(col, mix(wall, land, win), band);
+          vec2 hp = vec2(fract(th * 12.0 / 3.1416) - 0.5, (el - 0.4) * 8.0);
+          float strap = (1.0 - smoothstep(0.03, 0.05, abs(length(hp) - 0.2))) + step(abs(hp.x), 0.025) * step(0.2, hp.y) * step(hp.y, 0.75);
+          col = mix(col, vec3(0.97), clamp(strap, 0.0, 1.0) * step(0.34, el) * step(el, 0.5));
+        } else if (v < 2.5) {
+          // the stalls: tiled walls, and a row of yellow doors
+          vec2 tl = abs(fract(vec2(th * 24.0 / 3.1416, el * 16.0)) - 0.5);
+          col = mix(mix(vec3(0.84, 0.94, 0.98), vec3(0.5, 0.72, 0.84), smoothstep(0.44, 0.47, max(tl.x, tl.y))), col, smoothstep(0.55, 0.72, el));
+          float pf = fract(th * 8.0 / 3.1416), door = step(0.1, pf) * step(pf, 0.9) * step(el, 0.26);
+          vec3 dc = mix(vec3(1.0, 0.78, 0.2), vec3(0.62, 0.42, 0.05), clamp(step(pf, 0.14) + step(0.86, pf) + step(0.235, el), 0.0, 1.0));
+          dc = mix(dc, vec3(0.9, 0.1, 0.15), 1.0 - smoothstep(0.012, 0.016, length(vec2((pf - 0.8) * 0.4, el - 0.1))));
+          col = mix(col, dc, door);
+        } else {
+          // the last train of the night: a town's lights far off, and the lit train going by before them
+          vec2 cg = vec2(th * 60.0 / 3.1416, el * 60.0); float bh = 0.1 + 0.2 * hash(vec2(floor(cg.x / 4.0), 1.0)), build = step(el, bh);
+          col = mix(col, vec3(0.025, 0.025, 0.08), build);
+          col += vec3(1.0, 0.75, 0.35) * build * step(0.7, hash(floor(cg))) * step(max(abs(fract(cg.x) - 0.5), abs(fract(cg.y) - 0.5)), 0.3) * step(0.09, el) * 0.9;
+          float pf = fract(th * 14.0 / 3.1416 + uShrT * 1.4), train = step(el, 0.085);
+          vec3 tc = mix(vec3(0.62, 0.66, 0.74), vec3(1.0, 0.72, 0.3) * 1.2, step(0.12, pf) * step(pf, 0.88) * step(0.03, el) * step(el, 0.065));
+          col = mix(col, mix(tc, A, step(abs(el - 0.016), 0.006)), train);
+        }
+        return col * 0.9;
+      }
+      // What a place is within a domain (m: whose. 0 the shrine, 1 the void, 2 the gamble).
+      vec3 domLook(float m, vec3 c, vec3 wp, vec3 vd3, float sky, float flat3, float grd, float l3, float far3) {
+        if (m < 0.5) {
+          vec2 sp = vd3.xz / (abs(vd3.y) + 0.2) * vec2(1.6, 3.4) + vec2(uShrT * 0.03, 0.0);
+          float cl = shn(sp) * 0.55 + shn(sp * 2.4 + 7.0) * 0.3 + shn(sp * 5.0 + 3.0) * 0.15;
+          vec3 skyc = mix(vec3(0.09, 0.012, 0.01), vec3(0.8, 0.09, 0.05), smoothstep(0.52, 0.7, cl));
+          float rip = shn(vec2(wp.x * 0.06 + uShrT * 0.05, wp.z * 0.4)) * 0.6 + shn(vec2(wp.x * 0.15, wp.z * 0.9 - uShrT * 0.08)) * 0.4;
+          vec3 gc = vec3(0.012, 0.004, 0.006) + vec3(0.55, 0.05, 0.03) * smoothstep(0.52, 0.8, rip) * (0.15 + 0.85 * flat3) * (0.25 + 0.75 * smoothstep(8.0, 70.0, length(wp - uShrCam)));
+          vec3 oc = vec3(0.025, 0.19, 0.21) * (0.2 + 1.6 * l3);
+          return mix(mix(oc, gc, grd), skyc, sky);
+        }
+        if (m < 1.5) {
+          vec3 gc = vec3(0.004, 0.006, 0.014) + voidSky(vec3(vd3.x, -vd3.y, vd3.z)) * 0.4 * flat3 + vec3(0.5, 0.75, 1.0) * 0.22 * flat3 * smoothstep(0.93, 1.0, sin(far3 * 0.9 - uShrT * 1.5));
+          float gi2 = shn(wp.xz * 0.035 + 5.0) * 0.6 + shn(wp.xz * 0.13) * 0.28 + shn(wp.xz * 0.6 + 9.0) * 0.12;
+          gc = mix(gc, vec3(0.86, 0.9, 1.0), smoothstep(0.52, 0.535, gi2) * flat3);
+          vec3 oc = vec3(0.01, 0.018, 0.045) + vec3(0.2, 0.4, 0.9) * pow(l3, 1.4) * 0.6;
+          return mix(mix(oc, gc, grd), voidSky(vd3), sky);
+        }
+        vec2 tg = abs(fract(wp.xz / 3.0) - 0.5); float gv = uDomV;
+        vec3 gA = gv < 0.5 ? vec3(0.1, 0.7, 0.5) : gv < 1.5 ? vec3(0.25, 0.4, 0.95) : gv < 2.5 ? vec3(0.3, 0.7, 0.85) : vec3(1.0, 0.8, 0.1);
+        vec3 gB = gv < 2.5 ? (gv < 0.5 ? vec3(0.8, 0.9, 0.86) : gv < 1.5 ? vec3(0.84, 0.85, 0.93) : vec3(0.86, 0.95, 0.98)) : vec3(0.07, 0.07, 0.13);
+        vec3 gc = mix(gB, mix(gA, vec3(1.0, 0.8, 0.15), uDom.w), smoothstep(0.46, 0.485, max(tg.x, tg.y)));
+        gc = mix(gc, gv < 2.5 ? vec3(1.0, 0.3, 0.62) : vec3(1.0, 0.8, 0.1), 0.5 * smoothstep(0.9, 1.0, sin(far3 * 0.7 - uShrT * 3.0)));
+        vec3 oc = gv < 2.5 ? mix(c, vec3(0.75, 1.0, 0.88) * (0.25 + 1.1 * l3), 0.55) : mix(c, vec3(0.25, 0.25, 0.6) * (0.2 + 1.2 * l3), 0.6);
+        return mix(mix(oc, gc, flat3), gambleSky(vd3, uDom.w), sky);
+      }
+      vec3 domRim(float m) { return m < 0.5 ? vec3(1.0, 0.3, 0.07) : m < 1.5 ? vec3(0.6, 0.85, 1.0) : vec3(0.3, 1.0, 0.6); }
+      // The shrine's impact frames: the view in two inks, red and white (and black), with great cuts drawn
+      // right across it. Each beat changes which ink is the ground and which the cut.
+      vec3 shrFrame(vec3 c, vec2 p, float beat, float seed) {
+        float l = dot(c, vec3(0.299, 0.587, 0.114)), sl = 0.0, ed = 0.0;
+        for (int i = 0; i < 6; i++) {
+          float fi = float(i), a = hash(vec2(seed, fi)) * 3.1416, off = (hash(vec2(fi, seed + 3.0)) - 0.5) * 0.75;
+          vec2 n = vec2(cos(a), sin(a)); float d = abs(dot(p, n) - off), al = dot(p, vec2(-n.y, n.x)) + (hash(vec2(seed + 5.0, fi)) - 0.5);
+          float w = (0.005 + 0.034 * hash(vec2(seed + 7.0, fi))) * max(0.0, 1.0 - 0.55 * al * al);
+          sl = max(sl, 1.0 - smoothstep(w * 0.7, w, d)); ed = max(ed, 1.0 - smoothstep(w * 1.7, w * 2.3 + 0.002, d));
+        }
+        vec3 RED = vec3(1.0, 0.05, 0.04), WHITE = vec3(1.3), BLACK = vec3(0.0);
+        float lit2 = step(0.17, l), mid2 = step(0.42, l);
+        if (beat < 0.5) return mix(mix(mix(RED, WHITE, lit2), BLACK, ed), RED, sl);
+        if (beat < 1.5) return mix(mix(mix(BLACK, RED, lit2), BLACK, ed), WHITE, sl);
+        return mix(mix(mix(mix(BLACK, WHITE, lit2), RED, mid2), WHITE, ed), RED, sl);
       }
       float vnoise(float x) { float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(hash(vec2(i, 1.7)), hash(vec2(i + 1.0, 1.7)), f); }
       // The Cleave's rings lie in the world, round the middle of the cut, each in a sheet of its own (N: which way
@@ -255,6 +382,36 @@ export function createPage(renderer) {
         // (stopped time drains the colour from everything but what is warm: fire, embers and red flowers keep theirs)
         float warm = uDoomWarm * smoothstep(0.25, 0.6, (c.r - c.b) / max(c.r, 0.001)) * smoothstep(0.0, 0.25, (c.r - c.g) / max(c.r, 0.001)) * smoothstep(0.015, 0.06, c.r);
         c = mix(c, dl * uDoomCol + c * uDoomKeep, uDoom * (1.0 - smoothstep(1.5, 3.0, dl)) * (1.0 - 0.9 * warm) * (uWave > 8.0 ? 1.0 : 1.0 - smoothstep(uWave - 0.2, uWave, length((vUv - 0.5) * asp0))));
+        // A domain: within its reach the world is another place (domLook: whose). It comes over the land as a
+        // tide from where it was called, its edge burning. (Lights are left as they are: the cuts, the circles.)
+        if (uShr.w > 0.001) {
+          float dep = texture2D(tDepth, vUv).r;
+          vec4 q4 = uShrInv * vec4(vUv * 2.0 - 1.0, dep * 2.0 - 1.0, 1.0); vec3 wp = q4.xyz / q4.w, vd3 = normalize(wp - uShrCam);
+          float sky = max(step(0.99995, dep), smoothstep(300.0, 500.0, length(wp - uShrCam))), far3 = length(wp.xz - uShr.xy), R = uShr.z, l3 = dot(c, vec3(0.2126, 0.7152, 0.0722));
+          float farI = far3, inky = step(0.5, uDom.x) * step(uDom.x, 1.5) * (1.0 - step(0.5, uDom.z));
+          if (inky > 0.5) {
+            // (the void's edge is a blot's: ragged, spiked, with drops flung ahead of it)
+            float aa = atan(wp.z - uShr.y, wp.x - uShr.x);
+            vec2 ig = wp.xz * 0.45, ii = floor(ig); float dropI = step(0.8, hash(ii + 31.0)) * step(length(fract(ig) - 0.5), 0.14 + 0.3 * hash(ii + 37.0));
+            farI = far3 / (0.7 + 0.5 * shn(vec2(aa * 2.5 + 20.0, 1.0)) + 0.2 * shn(vec2(aa * 9.0 + 40.0, 4.0)) + 0.6 * pow(shn(vec2(aa * 15.0 + 60.0, 8.0)), 4.0)) - dropI * 5.0;
+          }
+          float ins = mix(1.0 - smoothstep(R - mix(3.0, 0.3, inky), R, farI), smoothstep(25.0, 80.0, R), sky) * uShr.w;
+          vec3 nr = normalize(cross(dFdx(wp), dFdy(wp)));
+          float flat3 = smoothstep(0.55, 0.85, abs(nr.y)) * (1.0 - sky);
+          float grd = max(flat3, smoothstep(0.04, 0.14, c.g - c.r) * (1.0 - sky));
+          vec3 g3 = domLook(uDom.x, c, wp, vd3, sky, flat3, grd, l3, far3), rimc = domRim(uDom.x); float seam = 0.0;
+          if (uDom.z > 0.5) {
+            // (two at once: each has its side of a wall that stands through the middle, and the wall burns)
+            float along = dot(wp.xz - uShr.xy, vec2(-uDomN.y, uDomN.x));
+            float s2 = dot(wp.xz - uShr.xy, uDomN.xy) - uDomN.z + (shn(vec2(wp.y * 0.5 + uShrT * 4.0, along * 0.25)) - 0.5) * 3.0 + (shn(vec2(along * 1.3, wp.y * 1.7 - uShrT * 9.0)) - 0.5) * 0.9;
+            float w2 = 0.25 + 0.012 * length(wp - uShrCam);
+            if (s2 > 0.0) { g3 = domLook(uDom.y, c, wp, vd3, sky, flat3, grd, l3, far3); rimc = domRim(uDom.y); }
+            seam = (exp(-abs(s2) / w2) + 0.35 * exp(-abs(s2) / (w2 * 6.0))) * uShr.w;
+          }
+          g3 = mix(g3, c, mix(smoothstep(1.0, 2.0, l3), smoothstep(2.2, 3.4, l3), sky));
+          float rim = (1.0 - sky) * exp(-pow((farI - R) / mix(2.5, 0.8, inky), 2.0)) * uShr.w * step(R, 300.0);
+          c = mix(c, g3, ins) + rimc * rim * 1.6 + vec3(1.6, 1.5, 1.7) * seam;
+        }
         // (time stopping: the edge of that wave, as it goes out from the middle of the view)
         if (uWave < 8.0) { float wd = (length((vUv - 0.5) * asp0) - uWave) / 0.018; c += vec3(1.0, 0.85, 0.55) * exp(-wd * wd) * 0.5 * (1.0 - uWave / 1.5); }
         // a blast's light is on everything: shade goes red-brown and the whole of what is seen is lifted toward its orange
@@ -269,7 +426,47 @@ export function createPage(renderer) {
         // a little more depth in the darks, and the corners eased
         c = mix(c, c * c * (3.0 - 2.0 * c), 0.22);
         // the instant it lands: ink. Black and white and nothing between, with rays from the place, then the same turned about.
-        if (uInk != 0.0) {
+        if (uShrHit.x > 0.0 && uShrEnd <= 0.0 && uDom.x < 0.5) c = shrFrame(c, (vUv - 0.5) * vec2(uSize.x / uSize.y, 1.0), step(0.5, uShrHit.x), uShrHit.y);
+        if (uShrEnd > 0.0) {
+          // The shrine's end: a beat of red print on black; then it is seen to be a shell of three-cornered panes,
+          // their edges burning; and the panes part, and shrink, and are gone, and the day is behind them.
+          vec2 sp2 = (vUv - 0.5) * vec2(uSize.x / uSize.y, 1.0);
+          if (uShrEnd < 0.22) c = shrFrame(c, sp2, floor(uShrEnd / 0.0734), uShrHit.y);
+          else {
+            float qa0 = clamp((uShrEnd - 0.5) / 0.9, 0.0, 1.0);
+            vec2 g2 = sp2 * 3.6 + 0.37 + (vec2(shn(sp2 * 0.7 + 4.0), shn(sp2 * 0.7 + 19.0)) - 0.5) * 0.9 + normalize(sp2 + 1e-4) * qa0 * 0.5; g2.x += g2.y * 0.5; vec2 id = floor(g2), f2 = fract(g2); float up = step(f2.x + f2.y, 1.0);
+            vec3 bc = up > 0.5 ? vec3(f2.x, f2.y, 1.0 - f2.x - f2.y) : vec3(1.0 - f2.x, 1.0 - f2.y, f2.x + f2.y - 1.0);
+            float mb = min(bc.x, min(bc.y, bc.z)), h2 = hash(id + up * 17.0);
+            float pa = clamp((uShrEnd - 0.22) / 0.25, 0.0, 1.0), qa = qa0;
+            float gone = step(h2, qa * 1.3 - 0.12), shrink = qa * 0.3 * (0.4 + h2), in2 = step(shrink, mb) * (1.0 - gone);
+            float line = (1.0 - smoothstep(0.0, 0.03, mb - shrink)) * in2;
+            c = mix(c, vec3(0.3, 0.025, 0.03) * (0.6 + 0.6 * h2), in2 * step(0.0001, qa) * 0.9);
+            c += vec3(1.0, 0.42, 0.24) * line * pa * 1.3;
+          }
+        }
+        if (uZol > 0.5) {
+          // The instant the circles of light are loosed, three beats: ink; violet, cracked from the middle; the day back from the middle outward.
+          vec3 day = c;
+          float k = smoothstep(0.3, 0.36, dot(c, vec3(0.299, 0.587, 0.114))), ang = atan(sd.y, sd.x), cell = floor(ang * 60.0);
+          // (a burst of fine rays at the place)
+          float burst = step(sl, 0.05 + 0.07 * hash(vec2(cell, 5.0))) * step(0.45, hash(vec2(cell, 1.0)));
+          if (uZol < 1.5) c = vec3(mix(k, 1.0, burst));
+          else if (uZol < 2.5) {
+            c = mix(vec3(0.1, 0.02, 0.24), vec3(0.6, 0.38, 1.0), k);
+            // (cracks: jagged black lines out from it)
+            float crk = 0.0;
+            for (int i = 0; i < 6; i++) {
+              float a0 = float(i) * 1.047 + 0.4 + 0.5 * hash(vec2(float(i), 2.0)), zz = abs(fract(sl * (9.0 + 3.0 * hash(vec2(float(i), 4.0))) + hash(vec2(float(i), 7.0))) - 0.5) - 0.25;
+              float da = ang - a0 - zz * 0.5; da = atan(sin(da), cos(da));
+              crk = max(crk, (1.0 - smoothstep(0.004, 0.009, abs(da) * sl)) * step(abs(da), 1.0) * step(sl, 0.45 + 0.4 * hash(vec2(float(i), 11.0))));
+            }
+            c = mix(c, vec3(0.0), crk); c = mix(c, vec3(1.0), burst);
+          } else {
+            float cl2 = floor(ang * 44.0), ray = step(0.6, hash(vec2(cl2, 3.0))) * smoothstep(0.3, 0.42, sl - 0.2 * hash(vec2(cl2, 9.0)));
+            float edge = 0.3 + 0.05 * sin(ang * 5.0 + 1.3) + 0.03 * sin(ang * 11.0);
+            c = mix(day, vec3(mix(k, 1.0 - k, ray)), smoothstep(edge - 0.004, edge + 0.004, sl));
+          }
+        } else if (uInk != 0.0) {
           float k = smoothstep(0.3, 0.36, dot(c, vec3(0.299, 0.587, 0.114))), cell = floor(atan(sd.y, sd.x) * 44.0);
           float ray = step(0.74, hash(vec2(cell, 3.0))) * smoothstep(0.3, 0.42, sl - 0.3 * hash(vec2(cell, 9.0)));
           // (and the burst itself: a hard disc of light at the place)
@@ -374,6 +571,12 @@ export function createPage(renderer) {
       }`,
   });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), print);
+  // What is behind a thing of glass (void.js): the world as drawn so far, copied at half its size, for the glass to
+  // be drawn with after it. Only while there is such a thing to draw.
+  const back = new THREE.WebGLRenderTarget(Math.max(1, size.x >> 1), Math.max(1, size.y >> 1), { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  const copyStage = new THREE.Scene();
+  copyStage.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { tDrawn: { value: scene.texture } }, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'uniform sampler2D tDrawn; varying vec2 vUv; void main() { gl_FragColor = textureLod(tDrawn, vUv, 0.0); }' })));
+  let glass = null;
   quad.frustumCulled = false;
   const stage = new THREE.Scene();
   stage.add(quad);
@@ -399,7 +602,7 @@ export function createPage(renderer) {
       u.set(v.x * 0.5 + 0.5, v.y * 0.5 + 0.5, radius * 1.6 * k, power); b.set(radius * k, v.z * 0.5 + 0.5, pull, 0);
       print.uniforms.uHoleC.value.set(camera.near, camera.far, radius, -v.copy(place).applyMatrix4(camera.matrixWorldInverse).z);
     },
-    set ink(v) { print.uniforms.uInk.value = v; },
+    set ink(v) { print.uniforms.uInk.value = v; }, set zol(v) { print.uniforms.uZol.value = v; },
     /** A point of pull (power above 0) or of push (below), as the eye sees it: which of three, where, how wide (m), how strong. */
     warp(camera, i, place, radius, power) {
       const u = print.uniforms.uWarp.value[i];
@@ -407,6 +610,8 @@ export function createPage(renderer) {
       if (power === 0 || radius <= 0 || v.z > 1 || v.z < -1) { u.w = 0; return; }
       u.set(v.x * 0.5 + 0.5, v.y * 0.5 + 0.5, Math.min(0.22, radius / (2 * Math.tan((camera.fov * Math.PI) / 360) * Math.max(camera.position.distanceTo(place), 1))), power);
     },
+    /** A thing of glass to be drawn after the world, with the world behind it to be seen through it: { scene, on, uniforms: { tBack, uRes } }. */
+    glass(g) { glass = g; },
     /** The sheet of air that is held: from one place in the world (the hand) out to another, so strongly (0 none), at such a time. */
     sheet(camera, a, b, power, now) {
       const u = print.uniforms.uSheet.value, k = print.uniforms.uSheetK.value;
@@ -444,6 +649,20 @@ export function createPage(renderer) {
     set white(v) { print.uniforms.uWhite.value = v; },
     set blaze(v) { print.uniforms.uBlaze.value = v; },
     /** The ring a blast sends out, as the eye sees it: round a place in the world, so far out, so strong. */
+    /** Where the ink of an impact frame bursts from (the bending of the shock is left as it is). */
+    inkAt(camera, place) {
+      const u = print.uniforms.uShock.value; v.copy(place).project(camera);
+      if (v.z > 1 || v.z < -1) { u.x = 0.5; u.y = 0.5; } else { u.x = v.x * 0.5 + 0.5; u.y = v.y * 0.5 + 0.5; }
+    },
+    /** The shrine (void.js): where it was called, how far its tide has come, how much of it there is, its clock, and its end's. */
+    shrine(camera, o) {
+      const u = print.uniforms;
+      u.uVoidT.value = o?.vt ?? -1;
+      if (!o) { u.uShr.value.w = 0; u.uShrEnd.value = 0; u.uShrHit.value.set(0, 0); return; }
+      u.uShrHit.value.set(o.h, o.seed); u.uDom.value.set(o.m || 0, o.m2 || 0, o.split || 0, o.gold || 0); u.uDomDir.value.set(o.dx || 0, o.dz ?? 1); u.uDomN.value.set(o.nx ?? 1, o.nz || 0, o.off || 0); u.uDomV.value = o.v || 0;
+      u.uShr.value.set(o.x, o.z, o.r, o.k); u.uShrT.value = o.t; u.uShrEnd.value = o.e;
+      u.uShrInv.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); u.uShrCam.value.copy(camera.position);
+    },
     shock(camera, place, radius, power) {
       const u = print.uniforms.uShock.value, d = camera.position.distanceTo(place);
       v.copy(place).project(camera);
@@ -453,6 +672,7 @@ export function createPage(renderer) {
     resize() {
       renderer.getDrawingBufferSize(size);
       scene.setSize(size.x, size.y);
+      back.setSize(Math.max(1, size.x >> 1), Math.max(1, size.y >> 1));
       print.uniforms.uSize.value.copy(size);
     },
     /**
@@ -479,6 +699,11 @@ export function createPage(renderer) {
       renderer.setClearColor(0x000000, 1);
       renderer.clear();
       renderer.render(world, camera);
+      if (glass?.on) {
+        renderer.setRenderTarget(back); renderer.render(copyStage, flat);
+        glass.uniforms.tBack.value = back.texture; glass.uniforms.uRes.value.copy(size);
+        renderer.setRenderTarget(scene); renderer.render(glass.scene, camera);
+      }
       if (hand) renderer.render(hand.scene, hand.camera);
       renderer.setRenderTarget(null);
       renderer.render(stage, flat);
